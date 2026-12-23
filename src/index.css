@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/**
+ * Tailwind v4 theme extensions for LISH.TALK brand tokens.
+ * Enables utility classes such as `bg-paper`, `text-ink`, `text-accent-red`,
+ * `font-display`, `font-body`, and `font-numeric` without altering default Tailwind scales.
+ */
+@theme {
+  --color-paper: #EFE6D2;
+  --color-ink: #161412;
+  --color-accent-red: #D63A2F;
+  --color-logo-orange: #FE7912;
+  --color-paper-light: #F7F1E1;
+  --color-paper-lighter: #FBF7EC;
+
+  --font-display: "Alexandria", "Segoe UI", "Tahoma", "Arial", sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Segoe UI", "Tahoma", "Arial", sans-serif;
+  --font-numeric: "Cairo", "Segoe UI", "Tahoma", "Arial", sans-serif;
+}
+
+/**
+ * Semantic LISH.TALK CSS Custom Properties.
+ * Mirrors `src/brand/*` tokens for direct CSS and inline-style consumption.
+ */
+:root {
+  /* Brand Palette */
+  --lt-color-paper: #EFE6D2;
+  --lt-color-ink: #161412;
+  --lt-color-accent-red: #D63A2F;
+  --lt-color-logo-orange: #FE7912;
+  --lt-color-paper-light: #F7F1E1;
+  --lt-color-paper-lighter: #FBF7EC;
+
+  /* Semantic Surfaces, Text & Borders */
+  --lt-bg-canvas: var(--lt-color-paper);
+  --lt-bg-surface: var(--lt-color-paper-light);
+  --lt-bg-surface-elevated: var(--lt-color-paper-lighter);
+  --lt-bg-inverse: var(--lt-color-ink);
+  --lt-text-primary: var(--lt-color-ink);
+  --lt-text-secondary: rgba(22, 20, 18, 0.72);
+  --lt-text-muted: rgba(22, 20, 18, 0.56);
+  --lt-text-accent: var(--lt-color-accent-red);
+  --lt-text-on-dark: var(--lt-color-paper-lighter);
+  --lt-border-subtle: rgba(22, 20, 18, 0.16);
+  --lt-border-medium: rgba(22, 20, 18, 0.32);
+  --lt-border-strong: var(--lt-color-ink);
+  --lt-border-accent: var(--lt-color-accent-red);
+
+  /* Typography Stacks (local font loading kept separate until assets are added) */
+  --lt-font-display: "Alexandria", "Segoe UI", "Tahoma", "Arial", sans-serif;
+  --lt-font-body: "IBM Plex Sans Arabic", "Segoe UI", "Tahoma", "Arial", sans-serif;
+  --lt-font-numeric: "Cairo", "Segoe UI", "Tahoma", "Arial", sans-serif;
+
+  /* Core Spacing Scale (px) */
+  --lt-space-1: 4px;
+  --lt-space-2: 8px;
+  --lt-space-3: 12px;
+  --lt-space-4: 16px;
+  --lt-space-6: 24px;
+  --lt-space-8: 32px;
+  --lt-space-10: 40px;
+  --lt-space-12: 48px;
+  --lt-space-16: 64px;
+  --lt-space-18: 72px;
+  --lt-space-20: 80px;
+  --lt-space-24: 96px;
+
+  /* Radii */
+  --lt-radius-sm: 8px;
+  --lt-radius-md: 16px;
+  --lt-radius-lg: 24px;
+  --lt-radius-xl: 32px;
+  --lt-radius-pill: 9999px;
+
+  /* Primary Vertical (1080x1920) Safe Areas & Logo Placement */
+  --lt-safe-top: 96px;
+  --lt-safe-right: 80px;
+  --lt-safe-bottom: 320px;
+  --lt-safe-left: 80px;
+  --lt-content-width: 920px;
+  --lt-logo-top: var(--lt-safe-top);
+  --lt-logo-right: var(--lt-safe-right);
+  --lt-logo-max-width: 200px;
+  --lt-logo-max-height: 72px;
+  --lt-logo-content-top-offset: 208px;
+}

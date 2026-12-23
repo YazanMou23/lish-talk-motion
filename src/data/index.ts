@@ -1,0 +1,4 @@
+export {
+  RESIDENCE_AND_CITIZENSHIP_STORYBOARD,
+  RESIDENCE_AND_CITIZENSHIP_TOTAL_FRAMES,
+} from "./residenceAndCitizenshipStoryboard";

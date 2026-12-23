@@ -201,6 +201,35 @@ export const ExampleVisualLayout = () => (
 
 ---
 
+## Scene Architecture
+
+Data-driven editorial scenes live under `src/scenes/` and assemble full Arabic explainer videos without duplicating layout, safe-area, or rendering boilerplate.
+
+### Available Scene Categories
+
+| Scene Component | Type (`SceneType`) | Visual Composition Approach |
+| :--- | :--- | :--- |
+| `HookScene` | `"hook"` | Open-paper editorial headline over a dual-cutout or hero-cutout collage stage with torn lower backdrop |
+| `QuestionScene` | `"question"` | Split contrasting paper planes (`paperLighter` vs `paper`) with subtle negative-space `؟` watermark and counterpoint sheet |
+| `ExplanationScene` | `"explanation"` | Editorial magazine column with phrase highlights, structured key points, and single or dual photographic cutout collage |
+| `ComparisonScene` | `"comparison"` | Two-sided light-vs-ink editorial diptych (`editorial-diptych`), stacked sheets, or `ComparisonCard` mode |
+| `StatisticsScene` | `"statistics"` | Monumental centered `Cairo` numeral on a torn-paper focal band with optional secondary metrics or cutout |
+| `WarningScene` | `"warning"` | Torn-paper crimson warning centerpiece (`PaperCutout`) paired with an alert stamp and layered calm note |
+| `SourceScene` | `"source"` | Clean archival reference dossier with configurable official source names, LTR-isolated URLs, and disclaimer |
+| `OutroScene` | `"outro"` | Layered paper-collage closing takeaway, CTA cutout, and LISH.TALK brand identity lockup |
+
+### Data-Driven Rendering & Asset Slots
+
+- **`SceneRenderer` & `StoryboardRenderer`** (`src/scenes/SceneRenderer.tsx`): Dispatches strongly typed `SceneConfig` items to their dedicated scene components and sequences full `StoryboardConfig` timelines deterministically via `computeStoryboardTimeline()` and Remotion `<Sequence>` frames.
+- **`CutoutAssetSlot`** (`src/scenes/shared/CutoutAssetSlot.tsx`): Accepts a configurable `CutoutAssetSpec`. When `publicPath` is supplied (e.g. a real transparent PNG/WebP inside `public/images/`), it renders via `<Img src={staticFile(publicPath)}>` with `objectFit: "contain"`. Until real photographic assets exist, it renders a clearly labeled neutral studio placeholder.
+
+### Previewing the Demo Storyboard Composition
+
+1. Run `npm run dev` to launch Remotion Studio.
+2. Select **`ResidenceAndCitizenshipTest`** (`1080 × 1920`, `30 fps`, `1,080` frames / `36s`) to scrub through all 9 scenes (covering all 8 scene categories) defined in `src/data/residenceAndCitizenshipStoryboard.ts`.
+
+---
+
 ## Project Structure
 
 ```text
@@ -228,9 +257,9 @@ lish-talk-motion/
 │   │   ├── shapes/         # Circle, Rectangle, RoundedRectangle, Line, Arrow, Divider
 │   │   ├── typography/     # Arabic-first typography components (9 primitives)
 │   │   └── index.ts        # Unified component library barrel (`src/components`)
-│   ├── compositions/       # Video compositions (`TypographyTest`, `VisualComponentsTest`)
-│   ├── data/               # Structured episode/script data and presets
-│   ├── scenes/             # Scene templates (hook, question, explanation, ...)
+│   ├── compositions/       # Video compositions (`TypographyTest`, `VisualComponentsTest`, `ResidenceAndCitizenshipTest`)
+│   ├── data/               # Data-driven storyboards (`residenceAndCitizenshipStoryboard.ts`)
+│   ├── scenes/             # Scene architecture (`SceneRenderer`, `shared/`, 8 scene categories)
 │   ├── types/              # Shared TypeScript interfaces and typography types
 │   ├── utils/              # Arabic bidi/text helpers, token resolvers & paper geometry
 │   ├── Composition.tsx     # Starter composition (`MyComp`)

@@ -1,6 +1,7 @@
 import "./index.css";
 import { MyComposition } from "./Composition";
 import {
+  ResidenceAndCitizenshipTestComposition,
   TypographyTestComposition,
   VisualComponentsTestComposition,
 } from "./compositions";
@@ -11,6 +12,7 @@ export const RemotionRoot: React.FC = () => {
       <MyComposition />
       <TypographyTestComposition />
       <VisualComponentsTestComposition />
+      <ResidenceAndCitizenshipTestComposition />
     </>
   );
 };
